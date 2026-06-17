@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZenFlow — Ambient Focus Sandbox & Productivity Suite</title>
+  <meta name="description" content="A premium, clean ambient sound generator, spatial audio mixer, Pomodoro timer, and Kanban board to optimize focus and productivity.">
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons for clean, minimalist iconography -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">ZenFlow</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="soundstage">
+          <i data-lucide="music"></i>
+          <span>Soundstage</span>
+        </button>
+        <button class="nav-item" data-tab="pomodoro">
+          <i data-lucide="timer"></i>
+          <span>Focus Timer</span>
+        </button>
+        <button class="nav-item" data-tab="kanban">
+          <i data-lucide="kanban"></i>
+          <span>Workspace Tasks</span>
+        </button>
+      </nav>
+
+      <!-- Quick Controls / Audio Status -->
+      <div class="audio-widget">
+        <div class="audio-widget-info">
+          <span class="widget-label">System Audio</span>
+          <span id="audio-status" class="widget-status offline">Inactive</span>
+        </div>
+        <button id="master-mute" class="mute-btn" disabled>
+          <i data-lucide="volume-x"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar">P</div>
+          <div class="user-details">
+            <span class="user-name">Guest Scholar</span>
+            <span class="user-role">Internship Project</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Top header bar -->
+      <header class="workspace-header">
+        <div class="greeting-area">
+          <h1 id="dynamic-greeting">Welcome to ZenFlow</h1>
+          <p id="dynamic-subtitle">Craft your focus environment with spatial audio.</p>
+        </div>
+        <div class="header-actions">
+          <div class="live-clock">
+            <i data-lucide="clock"></i>
+            <span id="current-time">00:00 AM</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-body">
+        
+        <!-- SECTION 1: SOUNDSTAGE -->
+        <section id="tab-soundstage" class="tab-pane active">
+          <div class="soundstage-layout">
+            <div class="soundstage-main">
+              <!-- Canvas Sandbox Container -->
+              <div class="canvas-card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2>Spatial Audio Canvas</h2>
+                    <p>Drag the sound nodes closer to your head (center) to raise their volume or pan them.</p>
+                  </div>
+                  <button id="btn-init-audio" class="btn btn-primary animate-pulse">
+                    <i data-lucide="power"></i>
+                    <span>Initialize Audio Engine</span>
+                  </button>
+                </div>
+                
+                <div class="canvas-wrapper">
+                  <canvas id="soundstage-canvas"></canvas>
+                  <div id="canvas-overlay" class="canvas-overlay">
+                    <div class="overlay-content">
+                      <i data-lucide="headphones" class="overlay-icon"></i>
+                      <h3>Spatial Audio Simulator</h3>
+                      <p>Click the button above to start the synthesized audio engine.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soundstage Sidebar / Presets -->
+            <div class="soundstage-controls">
+              <div class="controls-card">
+                <h3>Sound Nodes</h3>
+                <p class="description">Toggle nodes to synthesize or mute specific ambient loops.</p>
+                
+                <div class="node-control-list">
+                  <!-- Rain Node -->
+                  <div class="node-control-item" data-node="rain">
+                    <div class="node-meta">
+                      <div class="node-color-dot color-rain"></div>
+                      <div class="node-details">
+                        <span class="node-name">Heavy Rain</span>
+                        <span class="node-type">Synthesized White Noise</span>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-rain">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Ocean Waves Node -->
+                  <div class="node-control-item" data-node="ocean">
+                    <div class="node-meta">
+                      <div class="node-color-dot color-ocean"></div>
+                      <div class="node-details">
+                        <span class="node-name">Ocean Waves</span>
+                        <span class="node-type">Synthesized Pink Noise</span>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-ocean">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Lofi Ambient Drone Node -->
+                  <div class="node-control-item" data-node="lofi">
+                    <div class="node-meta">
+                      <div class="node-color-dot color-lofi"></div>
+                      <div class="node-details">
+                        <span class="node-name">Cosmic Drone</span>
+                        <span class="node-type">FM Synthesizer Chords</span>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-lofi">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <!-- Binaural Beats Node -->
+                  <div class="node-control-item" data-node="binaural">
+                    <div class="node-meta">
+                      <div class="node-color-dot color-binaural"></div>
+                      <div class="node-details">
+                        <span class="node-name">Binaural Beats</span>
+                        <span class="node-type">Focus Frequency (10Hz Delta)</span>
+                      </div>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-binaural">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="presets-section">
+                  <h3>Focus Presets</h3>
+                  <div class="presets-grid">
+                    <button class="preset-btn" data-preset="stormy">
+                      <i data-lucide="cloud-rain"></i>
+                      <span>Stormy Study</span>
+                    </button>
+                    <button class="preset-btn" data-preset="deepfocus">
+                      <i data-lucide="brain"></i>
+                      <span>Deep Focus</span>
+                    </button>
+                    <button class="preset-btn" data-preset="coastline">
+                      <i data-lucide="compass"></i>
+                      <span>Coastline Calm</span>
+                    </button>
+                    <button class="preset-btn" data-preset="mute-all">
+                      <i data-lucide="volume-x"></i>
+                      <span>Clear Stage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: POMODORO -->
+        <section id="tab-pomodoro" class="tab-pane">
+          <div class="pomodoro-layout">
+            <div class="pomodoro-timer-card">
+              <!-- Radial Timer Canvas/SVG -->
+              <div class="timer-display-container">
+                <svg class="timer-svg" viewBox="0 0 220 220">
+                  <circle class="timer-bg-circle" cx="110" cy="110" r="95"></circle>
+                  <circle id="timer-progress-circle" class="timer-progress-circle" cx="110" cy="110" r="95"></circle>
+                </svg>
+                <div class="timer-text-content">
+                  <span id="timer-time">25:00</span>
+                  <span id="timer-mode">FOCUS TIME</span>
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <div class="timer-controls">
+                <button id="btn-timer-reset" class="btn btn-secondary btn-icon">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+                <button id="btn-timer-toggle" class="btn btn-primary btn-large btn-icon">
+                  <i data-lucide="play" id="timer-play-icon"></i>
+                </button>
+                <div class="timer-modes-select">
+                  <button class="timer-mode-btn active" data-mode="work">Work</button>
+                  <button class="timer-mode-btn" data-mode="short">Short Break</button>
+                  <button class="timer-mode-btn" data-mode="long">Long Break</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats/Motivation Panel -->
+            <div class="pomodoro-stats-card">
+              <h3>Focus Session Stats</h3>
+              <div class="stats-grid">
+                <div class="stat-box">
+                  <span class="stat-value" id="stats-pomodoros">0</span>
+                  <span class="stat-label">Intervals Finished</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-value" id="stats-focus-minutes">0m</span>
+                  <span class="stat-label">Total Focus Time</span>
+                </div>
+              </div>
+              <div class="tips-box">
+                <i data-lucide="sparkles" class="tips-icon"></i>
+                <div class="tips-text">
+                  <h4>Pro Tip</h4>
+                  <p id="focus-tip-text">Binaural beats can enhance alpha waves (8-12 Hz) in the brain, improving concentration and memory retention.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: KANBAN WORKSPACE -->
+        <section id="tab-kanban" class="tab-pane">
+          <div class="kanban-layout">
+            <!-- Columns container -->
+            <div class="kanban-board">
+              <!-- Todo Column -->
+              <div class="kanban-column" id="col-todo">
+                <div class="column-header">
+                  <div class="column-title-group">
+                    <span class="column-dot dot-todo"></span>
+                    <h3>To Do</h3>
+                    <span class="column-count" id="count-todo">0</span>
+                  </div>
+                  <button class="btn-add-task" data-status="todo">
+                    <i data-lucide="plus"></i>
+                  </button>
+                </div>
+                <div class="task-list" id="tasks-todo">
+                  <!-- Dynamic Tasks -->
+                </div>
+              </div>
+
+              <!-- In Progress Column -->
+              <div class="kanban-column" id="col-progress">
+                <div class="column-header">
+                  <div class="column-title-group">
+                    <span class="column-dot dot-progress"></span>
+                    <h3>In Progress</h3>
+                    <span class="column-count" id="count-progress">0</span>
+                  </div>
+                  <button class="btn-add-task" data-status="progress">
+                    <i data-lucide="plus"></i>
+                  </button>
+                </div>
+                <div class="task-list" id="tasks-progress">
+                  <!-- Dynamic Tasks -->
+                </div>
+              </div>
+
+              <!-- Done Column -->
+              <div class="kanban-column" id="col-done">
+                <div class="column-header">
+                  <div class="column-title-group">
+                    <span class="column-dot dot-done"></span>
+                    <h3>Completed</h3>
+                    <span class="column-count" id="count-done">0</span>
+                  </div>
+                  <button class="btn-add-task" data-status="done">
+                    <i data-lucide="plus"></i>
+                  </button>
+                </div>
+                <div class="task-list" id="tasks-done">
+                  <!-- Dynamic Tasks -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Task Creator Modal -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Add New Task</h3>
+        <button id="btn-close-modal" class="btn-close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="task-form">
+        <input type="hidden" id="task-status-input" value="todo">
+        <input type="hidden" id="task-edit-id" value="">
+        
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" required placeholder="e.g. Design final project architecture">
+        </div>
+
+        <div class="form-group">
+          <label for="task-desc">Description (Optional)</label>
+          <textarea id="task-desc" rows="3" placeholder="Explain the details..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-task">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-task">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Audio Analysis Ribbon (Aesthetic Visualizer) -->
+  <div class="audio-analysis-bar">
+    <div class="visualizer-label">
+      <i data-lucide="activity"></i>
+      <span>Output Spectrum</span>
+    </div>
+    <div class="visualizer-bars-container" id="visualizer-bars">
+      <!-- 32 bars injected dynamically by canvas.js or styled with anim -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/kanban.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
